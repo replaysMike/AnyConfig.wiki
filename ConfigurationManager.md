@@ -8,6 +8,24 @@ var isEnabled = ConfigurationManager.AppSettings["IsEnabled"].As<bool>();
 ```
 
 Custom sections can be bound to a type as well, such as NLog's typical configuration. Keep in mind this particular example only works in .Net Framework but this is just an NLog limitation.
+
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<configuration>
+  <configSections>
+    <section name="nlog" type="NLog.Config.ConfigSectionHandler, NLog" />
+  </configSections>
+  <nlog>
+    <targets async="true">
+      <target type="Trace" name="trace" layout="${longdate}|${level:uppercase=true}|${itn-activity-id}|${logger}|${message}|${exception:format=tostring}" />
+    </targets>
+    <rules>
+      <logger name="*" minLevel="Trace" appendTo="trace" />
+    </rules>
+  </nlog>
+</configuration>
+```
+
 ```csharp
 var nlogConfig = ConfigurationManager.GetSection("nlog").As<NLog.Config.XmlLoggingConfiguration>();
 ```
