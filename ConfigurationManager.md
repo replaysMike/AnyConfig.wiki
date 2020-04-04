@@ -7,6 +7,11 @@ You can use standard AppSettings and bind them to a specific type:
 var isEnabled = ConfigurationManager.AppSettings["IsEnabled"].As<bool>();
 ```
 
+or using the alternate Get syntax:
+```csharp
+var isEnabled = ConfigurationManager.Get<bool>("IsEnabled");
+```
+
 ### Custom Sections
 
 Custom sections can be bound to a type as well, such as NLog's typical configuration. Keep in mind this particular example only works in .Net Framework but this is just an NLog limitation.
