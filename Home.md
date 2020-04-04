@@ -156,3 +156,5 @@ Get a custom section using ConfigurationManager:
 ```csharp
 var nlogConfig = ConfigurationManager.GetSection("nlog").As<NLog.Config.XmlLoggingConfiguration>();
 ```
+
+See the [ConfigurationManager](https://github.com/replaysMike/AnyConfig/wiki/ConfigurationManager) for more legacy usage examples and information.
