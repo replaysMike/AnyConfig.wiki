@@ -37,9 +37,9 @@ Custom sections can be bound to a type as well, such as NLog's typical configura
 var nlogConfig = ConfigurationManager.GetSection("nlog").As<NLog.Config.XmlLoggingConfiguration>();
 ```
 
-### AnyConfig Grouped AppSettings
+### AnyConfig grouped appSettings
 
-If you use the alternate `anyConfig` section instead of `appSettings you can group your settings:
+If you use the alternate `anyConfig` section instead of `appSettings` you can group your settings:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -68,5 +68,62 @@ var rootValue = ConfigurationManager.AnySettings["rootName"]; // rootValue1
 You can also use the alternate Get syntax:
 ```csharp
 var settingsIsEnabled = ConfigurationManager.Get<bool>("settings", "isEnabled"); // true
+```
+
+### JSON Support
+
+You can use ConfigurationManager with an `appsettings.json` (or any json file) should you need.
+
+```json
+{
+  "AppSettings": {
+    "BoolSetting": true,
+    "StringSetting": "TestValue",
+    "IntSetting": 1,
+    "CustomEnumSetting": "Second",
+    "CustomEnumNumericSetting": 2,
+    "TestConfigurationObject": {
+      "Name": "TestName",
+      "Value": "TestValue"
+    }
+  },
+  "ConnectionStrings": [
+    {
+      "name": "TestConnection",
+      "connectionString": "host=localhost;"
+    }
+  ]
+}
+```
+
+If you wish to use ConfigurationManager in a .Net Core project, your `appsettings.json` will be automatically detected. However on .Net Framework you will need to specify that you wish to load a JSON file as your assembly will have a basic configuration attached so it needs to be told what to do.
+
+```csharp
+ConfigurationManager.ConfigurationFilename = "appsettings.json";
+var connectionString = ConfigurationManager.ConnectionStrings["TestConnection"];
+var stringSetting = ConfigurationManager.AppSettings["StringSetting"];
+```
+
+You can also use it to bind custom sections:
+
+```json
+{
+  "TestConfiguration": {
+    "BoolSetting": true,
+    "StringSetting": "TestValue",
+    "IntSetting": 1,
+    "CustomEnumSetting": "Second",
+    "CustomEnumNumericSetting": 2,
+    "TestConfigurationObject": {
+      "Name": "TestName",
+      "Value": "TestValue"
+    }
+  }
+}
+```
+
+```csharp
+ConfigurationManager.ConfigurationFilename = "appsettings.json";
+var testConfiguration = ConfigurationManager.GetSection("TestConfiguration").As<TestConfiguration>();
 ```
 
