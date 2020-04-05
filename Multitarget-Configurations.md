@@ -57,7 +57,7 @@ That's it. You've mapped in either project a custom configuration object. On the
 
 ## Alternative usage using custom sections
 
-On the legacy side if you don't wish to flat map your configuration via `appSettings` using the `LegacyConfigurationNameAttribute` you can use a custom section and it will be discovered automatically without defining a traditional `<configSections />` section.
+On the legacy side if you don't wish to flat map your configuration via `appSettings` using the `LegacyConfigurationNameAttribute` you can use a custom section and it will be discovered automatically without defining a traditional `<configSections />` section. Easy!
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
