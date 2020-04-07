@@ -12,9 +12,9 @@ or using the alternate Get syntax:
 var isEnabled = ConfigurationManager.Get<bool>("IsEnabled");
 ```
 
-### Custom Sections
+### Traditional Custom Sections
 
-Custom sections can be bound to a type as well, such as NLog's typical configuration. Keep in mind this particular example only works in .Net Framework but this is just an NLog limitation.
+Traditional custom sections can be bound to a type as well, such as NLog's typical configuration. Keep in mind this particular example only works in .Net Framework but this is just an NLog limitation.
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -35,6 +35,32 @@ Custom sections can be bound to a type as well, such as NLog's typical configura
 
 ```csharp
 var nlogConfig = ConfigurationManager.GetSection("nlog").As<NLog.Config.XmlLoggingConfiguration>();
+```
+
+### AnyConfig Custom Sections
+
+AnyConfig also supports custom sections that don't require `configSections` registration or custom section handlers. They are a much simpler way to do custom sections. 
+
+**Caveat:** It is worth noting however, that certain Microsoft libraries (such as XmlSerializer) have a core dependency on System.Configuration and will cease to function because they consider the Xml to be invalid. Why they chose to read configurations for these libraries is beyond me, but it's what we are stuck with. Because of such issues is why AnyConfig implements its own data serializers.
+
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<configuration>
+  <MyTestConfiguration>
+    <IsEnabled>true</IsEnabled>
+    <Name>My name</Name>
+    <Url>http://localhost</Url>
+    <CustomEnum>EnumValue</CustomEnum>
+    <Server>
+      <Port>1234</Port>
+      <IP>127.0.0.1</IP>
+    </Server>
+  </MyTestConfiguration>
+</configuration>
+```
+
+```csharp
+var myTestConfiguration = ConfigurationManager.GetSection("MyTestConfiguration").As<MyTestConfiguration>();
 ```
 
 ### AnyConfig grouped appSettings
