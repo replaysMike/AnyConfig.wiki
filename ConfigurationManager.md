@@ -65,7 +65,7 @@ var myTestConfiguration = ConfigurationManager.GetSection("MyTestConfiguration")
 
 ### Encrypted sections
 
-ConfigurationManager supports legacy encrypted sections:
+ConfigurationManager supports legacy encrypted sections for both DPAPI and Rsa providers:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
