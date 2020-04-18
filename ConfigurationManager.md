@@ -63,6 +63,36 @@ AnyConfig also supports custom sections that don't require `configSections` regi
 var myTestConfiguration = ConfigurationManager.GetSection("MyTestConfiguration").As<MyTestConfiguration>();
 ```
 
+### Encrypted sections
+
+ConfigurationManager supports legacy encrypted sections:
+
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<configuration>
+  <connectionStrings configProtectionProvider="DataProtectionConfigurationProvider">
+    <EncryptedData>
+      <CipherData>
+        <CipherValue>AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAApb+sVGe2VE+lMjIbVJEHSQQAAAACAAAAAAAQZgAAAAEAACAAAAAdFj8JnfBYcQgOXgykl0GMMr+LNbLvuHcKkORXyZMYYQAAAAAOgAAAAAIAACAAAABTTjVYGFlNx6Nrszzxx0zPVpv8pd7vvJTUZKkcoJ+qPOAAAABowVl8KfiD4E71oT4U/uhDFqgyp4ZSDkm8mBBIQzmCES7C62UgHhxlptfV37x4QSv2DvOdloBylQbeVYuRckLTgSondMNLZ+1O7QROxfg9NxwD0Kv7h68NGWgM06r85UbHK1PTuidAV+9JDD64zecyjaiDXcf+IWXr5RxcgHZZkhqNNdYn0PQU31EOvlwePZY/NIrWywF6a6mivHDLMjgdLRY6Xb8vpQyQCPrZP+lJjN4g9uULlM/pq4qw2exQ7KZmYE9+n4NByf+7ZbxLm+qUk7HuyM2wRHehrlnR/+1teUAAAAAwNlddSP6JBjfjkSkGtIwYfqSCIz6XEO/KQLikv9N4HNUiTWQdlwi8x/KhxuLvUvjoS4vYBQ+S9+APTvW5P+Bn</CipherValue>
+      </CipherData>
+    </EncryptedData>
+  </connectionStrings>
+</configuration>
+```
+
+```csharp
+var config = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
+var connectionStrings = config.GetSection("connectionStrings");
+Assert.IsTrue(connectionStrings.SectionInformation.IsProtected);
+Assert.AreEqual("host=localhost;", ConfigurationManager.ConnectionStrings["TestConnection"].ConnectionString);
+```
+
+You can also use the alternate Get syntax:
+```csharp
+var config = ConfigurationManager.Get<SectionCollection<ConnectionStringPair>>("connectionStrings");
+var connectionString = config["TestConnection"].ConnectionStringSetting.ConnectionString;
+```
+
 ### AnyConfig grouped appSettings
 
 If you use the alternate `anyConfig` section instead of `appSettings` you can group your settings:
